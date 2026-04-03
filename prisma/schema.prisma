@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("VIEWER")
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  records   FinancialRecord[]
+}
+
+model FinancialRecord {
+  id        String   @id @default(cuid())
+  amount    Float
+  type      String   // INCOME or EXPENSE
+  category  String
+  date      DateTime
+  notes     String?
+  isDeleted Boolean  @default(false)
+  userId    String
+  createdBy User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+prisma/*.db
+prisma/*.db-journal
+*.js.map
+*.d.ts
+!src/types/*.d.ts
+project-context.md
+ts-errors.log
